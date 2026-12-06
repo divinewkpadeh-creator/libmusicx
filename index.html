@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><title>LibMusic.com — GIMMETHR33 MUSIC</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#202020;--red:#fa2d48;--muted:#a6a6a6;--line:#292929}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:112px}
+header{position:sticky;top:0;z-index:5;background:#090909ed;backdrop-filter:blur(16px);padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:900;letter-spacing:-.8px}.brand span{color:var(--red)}.sub{font-size:9px;color:#aaa;letter-spacing:3px;margin-top:3px}
+main{max-width:680px;margin:auto;padding:18px}.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:32px;line-height:1.05;margin:8px 0 10px;letter-spacing:-1.2px}h2{font-size:20px;margin:25px 0 12px}
+p{color:var(--muted);line-height:1.5}.hero{padding:22px;border-radius:22px;background:radial-gradient(circle at 90% 10%,#722030,transparent 44%),linear-gradient(135deg,#292020,#111);border:1px solid #3b2529}
+button{border:0;border-radius:13px;padding:12px 16px;font-weight:800;background:var(--red);color:#fff;cursor:pointer}.ghost{background:#292929}.search{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:#151515;color:white;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:17px;min-width:0}.art{aspect-ratio:1;border-radius:12px;background:linear-gradient(145deg,#682234,#171717 65%);display:grid;place-items:center;font-size:34px;font-weight:900;margin-bottom:10px}.songtitle{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.muted{color:var(--muted);font-size:12px;margin-top:4px}
+.row{display:flex;align-items:center;gap:12px}.row .grow{flex:1;min-width:0}.track{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.cover{width:48px;height:48px;border-radius:10px;background:linear-gradient(145deg,#8b263d,#242424);display:grid;place-items:center;font-weight:900}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-content:space-around;background:#111f;border-top:1px solid var(--line);backdrop-filter:blur(18px);padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:#aaa;padding:7px 9px;font-size:11px}nav button.active{color:var(--red)}nav b{display:block;font-size:18px;margin-bottom:3px}
+.player{position:fixed;bottom:63px;left:10px;right:10px;z-index:7;background:#252525f5;border:1px solid #444;border-radius:15px;padding:9px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px #0009}.player .cover{width:39px;height:39px}.player button{padding:9px 12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}input,textarea,select{width:100%;background:#0e0e0e;border:1px solid #393939;color:white;padding:12px;border-radius:10px;margin:6px 0 12px}label{font-size:12px;color:#bbb}textarea{min-height:85px} .hidden{display:none!important}.notice{font-size:12px;color:#f5c5cc;background:#36151c;padding:11px;border-radius:10px}
+@media(min-width:600px){main{padding:24px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand">LibMusic<span>.com</span></div><div class="sub">BY GIMMETHR33 · MUSIC FOR EVERYONE</div></header>
+<main>
+<section id="home">
+<div class="hero"><div class="eyebrow">DISCOVER YOUR NEXT SOUND</div><h1>Local sound.<br>Global energy.</h1><p>Stream releases, discover Liberian artists and build your own music library.</p><button onclick="show('discover')">Explore music</button></div>
+<input class="search" id="search" placeholder="Search songs or artists…" oninput="filterSongs()">
+<h2>Featured music</h2><div class="grid" id="songGrid"></div>
+<h2>Made for the culture</h2><div class="panel"><b>GIMMETHR33 MUSIC</b><p>A home for artists, new releases and the sounds shaping tomorrow.</p></div>
+</section>
+<section id="discover" class="hidden"><div class="eyebrow">EXPLORE</div><h1>Discover</h1><p>Find tracks and artists. Sample tracks below are placeholders for this preview.</p><input class="search" placeholder="Search music…" oninput="filterSongs()"><div id="discoverList"></div></section>
+<section id="library" class="hidden"><div class="eyebrow">YOUR COLLECTION</div><h1>Your Library</h1><div class="panel"><b>Liked songs</b><p id="likes">You haven't liked any preview tracks yet.</p><button class="ghost" onclick="show('discover')">Find music</button></div><div class="panel"><b>Your playlists</b><input id="playlistName" placeholder="New playlist name"><button onclick="addPlaylist()">Create playlist</button><div id="playlists"></div></div></section>
+<section id="artist" class="hidden"><div class="eyebrow">FOR CREATORS</div><h1>Artist Studio</h1><div class="notice">Preview mode: uploads are not sent to a live server. Connect the production backend to publish music.</div><div class="panel"><h3>Submit a release</h3><label>Song title</label><input placeholder="Enter song title"><label>Artist name</label><input placeholder="Artist name"><label>Music or video file (.mp3, .wav, .mp4)</label><input id="mediaFile" type="file" accept=".mp3,.wav,.mp4,audio/mpeg,audio/wav,audio/x-wav,video/mp4" onchange="previewUpload(event)"><div id="fileInfo" class="muted">Accepted formats: MP3, WAV and MP4</div><div id="uploadPreview"></div><label>Cover artwork</label><input type="file" accept="image/*"><label>Lyrics option</label><select><option>Enter lyrics manually</option><option>Automatic transcription (service required)</option></select><label>Lyrics</label><textarea placeholder="Paste your lyrics here…"></textarea><button onclick="alert('This is a visual preview. Connect Supabase to submit a real release.')">Submit for review</button></div><div class="panel"><b>Artist profile</b><p>Manage your artist name, biography and releases after signing in.</p></div></section>
+<section id="account" class="hidden"><div class="eyebrow">YOUR ACCOUNT</div><h1>Welcome</h1><div class="panel"><h3>Sign in / Create account</h3><label>Email</label><input type="email" placeholder="you@example.com"><label>Password</label><input type="password" placeholder="At least 6 characters"><button onclick="alert('Authentication requires the connected Supabase project.')">Continue</button><p>Account roles and secure access are handled by the live backend, not this preview.</p></div><div class="panel"><b>Admin area</b><p>Review pending releases, manage users and moderate the platform in the secured production app.</p></div></section>
+</main>
+<div class="player"><div class="cover">♫</div><div class="grow"><div class="songtitle" id="nowTitle">Choose a track</div><div class="muted" id="nowArtist">LibMusic preview</div></div><button class="ghost" onclick="togglePlay()" id="playBtn">▶</button></div>
+<nav><button class="active" data-tab="home" onclick="show('home')"><b>⌂</b>Home</button><button data-tab="discover" onclick="show('discover')"><b>⌕</b>Discover</button><button data-tab="library" onclick="show('library')"><b>♡</b>Library</button><button data-tab="artist" onclick="show('artist')"><b>♫</b>Studio</button><button data-tab="account" onclick="show('account')"><b>◉</b>Account</button></nav>
+<script>
+const tracks=[{title:"December Fever",artist:"GIMMETHR33",tag:"AFRO FUSION"},{title:"Things I've Done",artist:"GIMMETHR33",tag:"MELODIC RAP"},{title:"OnYou",artist:"GIMMETHR33",tag:"NEW RELEASE"},{title:"BadBowys",artist:"GIMMETHR33",tag:"LIBERIAN SOUND"}];let liked=[],playlists=[],current=null,playing=false;
+function card(t,i){return `<div class="tile"><div class="art" onclick="play(${i})">♫</div><div class="songtitle">${t.title}</div><div class="muted">${t.artist} · ${t.tag}</div><div class="row" style="margin-top:10px"><button onclick="play(${i})">▶ Play</button><button class="ghost" onclick="like(${i})">♡</button></div></div>`}
+function render(){songGrid.innerHTML=tracks.map(card).join('');discoverList.innerHTML=tracks.map((t,i)=>`<div class="track"><div class="cover">♫</div><div class="grow"><b>${t.title}</b><div class="muted">${t.artist}</div></div><button onclick="play(${i})">▶</button></div>`).join('')}
+function filterSongs(){let q=(document.getElementById('search')?.value||'').toLowerCase();songGrid.innerHTML=tracks.map((t,i)=>({t,i})).filter(x=>(x.t.title+x.t.artist).toLowerCase().includes(q)).map(x=>card(x.t,x.i)).join('')}
+function play(i){current=tracks[i];nowTitle.textContent=current.title;nowArtist.textContent=current.artist;playing=true;playBtn.textContent='Ⅱ'}
+function togglePlay(){if(!current){play(0);return}playing=!playing;playBtn.textContent=playing?'Ⅱ':'▶'}
+function like(i){liked.includes(i)?liked=liked.filter(x=>x!==i):liked.push(i);likes.textContent=liked.length?liked.map(i=>tracks[i].title).join(', '):"You haven't liked any preview tracks yet."}
+function previewUpload(event){
+ const file=event.target.files[0],info=document.getElementById('fileInfo'),preview=document.getElementById('uploadPreview');
+ preview.innerHTML='';
+ if(!file){info.textContent='Accepted formats: MP3, WAV and MP4';return}
+ const ext=file.name.split('.').pop().toLowerCase();
+ if(!['mp3','wav','mp4'].includes(ext)){event.target.value='';info.textContent='Please choose an MP3, WAV or MP4 file.';return}
+ info.textContent='Selected: '+file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';
+ const url=URL.createObjectURL(file);
+ if(ext==='mp4') preview.innerHTML=`<video controls playsinline style="width:100%;max-height:230px;border-radius:12px;margin:10px 0" src="${url}"></video>`;
+ else preview.innerHTML=`<audio controls style="width:100%;margin:10px 0" src="${url}"></audio>`;
+}
+function addPlaylist(){let v=playlistName.value.trim();if(!v)return;playlists.push(v);document.getElementById('playlists').innerHTML=playlists.map(x=>`<p>♫ ${x}</p>`).join('');playlistName.value=''}
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo(0,0)}
+render();
+</script></body></html>
